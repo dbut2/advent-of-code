@@ -160,6 +160,8 @@ func defaultPreProcessor[T any]() PreProcessor[T] {
 		return any(Ints()).(PreProcessor[T])
 	case space.Grid[byte]:
 		return any(Grid()).(PreProcessor[T])
+	case [][]byte:
+		return any(PreProcessor[[][]byte](func(s string) [][]byte { return Grid()(s) })).(PreProcessor[T])
 	default:
 		panic("no supported preprocessor for type")
 	}
