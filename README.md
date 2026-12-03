@@ -1,14 +1,14 @@
 # aoc
 ### Advent of Code
 
-Advent of Code solutions for some of 2020-2025, mostly in Go
+Advent of Code solutions for some of 2020-2026, mostly in Go
 
 All Go solutions should be runnable through `go run`ning the **file**.
 For each solution you can either provide your input inside each days solution in `input.txt`, or set your `AOC_SESSION` env var and the input will be fetched for you.
 
 e.g.
 ```shell
-$ go run ./2024/01/01.go
+$ go run ./2026/01/01.go
 ```
 
 Only solutions for the current year are guaranteed to be runnable, there is some efforts in resolving issues from previous years though the solutions exist just for reference at that point.
