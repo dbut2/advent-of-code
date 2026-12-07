@@ -5,14 +5,12 @@ import (
 	"math"
 
 	"github.com/dbut2/advent-of-code/pkg/graphs"
-	"github.com/dbut2/advent-of-code/pkg/harness"
-	"github.com/dbut2/advent-of-code/pkg/lists"
-	"github.com/dbut2/advent-of-code/pkg/space"
+	. "github.com/dbut2/advent-of-code/pkg/std"
 )
 
 func solve(input [][]int) string {
-	//positions := []space.Cell{{11, 20}, {10, 22}, {12, 20}}
-	positions := []space.Cell{{47, 30}, {29, 59}, {56, 35}}
+	//positions := []Cell{{11, 20}, {10, 22}, {12, 20}}
+	positions := []Cell{{47, 30}, {29, 59}, {56, 35}}
 
 	g := graphs.New[int]()
 	for _, line := range input {
@@ -31,7 +29,7 @@ func solve(input [][]int) string {
 		}
 
 		dist := map[int]int{corner: 0}
-		queue := lists.Queue[int]{corner}
+		queue := Queue[int]{corner}
 		for len(queue) > 0 {
 			n := queue[0]
 			queue = queue[1:]
@@ -54,12 +52,12 @@ func solve(input [][]int) string {
 				continue
 			}
 
-			cells := map[int]space.Cell{}
+			cells := map[int]Cell{}
 			for _, n := range []int{1, 2, 3, 2026} {
 				left, right := da[n], db[n]
 				y := (left + right - side) / 2
 				x := left - y
-				cells[n] = space.Cell{x, y}
+				cells[n] = Cell{x, y}
 			}
 
 			offset := cells[1].DirectionTo(positions[0])
@@ -76,7 +74,7 @@ func solve(input [][]int) string {
 }
 
 func main() {
-	h := harness.New(solve)
+	h := New(solve)
 	//h.Expect(1, "12,22")
 	h.Run()
 }

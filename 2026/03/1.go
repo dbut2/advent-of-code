@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/dbut2/advent-of-code/pkg/harness"
+	. "github.com/dbut2/advent-of-code/pkg/std"
 )
 
 func solve(input [][]byte) int {
@@ -36,7 +36,7 @@ func solve(input [][]byte) int {
 }
 
 func main() {
-	h := harness.New(solve)
+	h := New(solve)
 	h.Expect(1, 2)
 	h.Expect(2, 30)
 	h.Run()

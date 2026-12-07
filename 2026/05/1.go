@@ -4,13 +4,11 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/dbut2/advent-of-code/pkg/harness"
-	"github.com/dbut2/advent-of-code/pkg/sets"
 	. "github.com/dbut2/advent-of-code/pkg/std"
 )
 
 func solve(input string) int {
-	seen := sets.Set[int]{}
+	seen := Set[int]{}
 
 	parts := append(strings.Fields(input), "")
 
@@ -76,7 +74,7 @@ func math(input string) int {
 }
 
 func main() {
-	h := harness.New(solve)
+	h := New(solve)
 	h.Expect(1, 4268)
 	h.Run()
 }

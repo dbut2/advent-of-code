@@ -1,14 +1,30 @@
 package std
 
 import (
+	"github.com/dbut2/advent-of-code/pkg/harness"
 	"github.com/dbut2/advent-of-code/pkg/lists"
 	"github.com/dbut2/advent-of-code/pkg/math"
+	"github.com/dbut2/advent-of-code/pkg/sets"
 	"github.com/dbut2/advent-of-code/pkg/space"
 	"github.com/dbut2/advent-of-code/pkg/sti"
 	"github.com/dbut2/advent-of-code/pkg/strings"
 )
 
+func New[T any, U comparable](solve func(T) U) *harness.Harness[T, U] { return harness.New(solve) }
+
 type Grid = space.Grid[byte]
+
+type Cell = space.Cell
+
+type Direction = space.Direction
+
+type Set[T comparable] = sets.Set[T]
+
+func SetOf[T comparable](v ...T) sets.Set[T] { return sets.SetOf(v...) }
+
+type Queue[T any] = lists.Queue[T]
+
+func NewQueue[T any]() Queue[T] { return lists.NewQueue[T]() }
 
 func Abs[N math.Number](n N) N {
 	return math.Abs(n)

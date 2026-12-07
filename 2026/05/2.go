@@ -4,17 +4,14 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/dbut2/advent-of-code/pkg/harness"
-	"github.com/dbut2/advent-of-code/pkg/lists"
-	"github.com/dbut2/advent-of-code/pkg/sets"
 	. "github.com/dbut2/advent-of-code/pkg/std"
 )
 
 func solve(input string) int {
 	parts := strings.Split(input, " ")
 
-	seen := sets.SetOf(0)
-	queue := lists.Queue[int]{0}
+	seen := SetOf(0)
+	queue := Queue[int]{0}
 	sum := 0
 
 	for len(queue) > 0 {
@@ -62,7 +59,7 @@ func math(n int, input string) int {
 }
 
 func main() {
-	h := harness.New(solve)
+	h := New(solve)
 	h.Expect(2, 35332647)
 	h.Run()
 }

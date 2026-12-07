@@ -2,9 +2,7 @@ package main
 
 import (
 	"github.com/dbut2/advent-of-code/pkg/graphs"
-	"github.com/dbut2/advent-of-code/pkg/harness"
-	"github.com/dbut2/advent-of-code/pkg/lists"
-	"github.com/dbut2/advent-of-code/pkg/sets"
+	. "github.com/dbut2/advent-of-code/pkg/std"
 )
 
 func solve(input [][]int) int {
@@ -18,8 +16,8 @@ func solve(input [][]int) int {
 		}
 	}
 
-	queue := lists.Queue[int]{}
-	seen := sets.Set[int]{}
+	queue := Queue[int]{}
+	seen := Set[int]{}
 	for n, edges := range g.Edges {
 		if len(edges) < 4 {
 			queue = append(queue, n)
@@ -46,7 +44,7 @@ func solve(input [][]int) int {
 }
 
 func main() {
-	h := harness.New(solve)
+	h := New(solve)
 	h.Expect(1, 6)
 	h.Run()
 }

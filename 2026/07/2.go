@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/dbut2/advent-of-code/pkg/harness"
 	. "github.com/dbut2/advent-of-code/pkg/std"
 )
 
@@ -33,6 +32,6 @@ func solve(input []string) string {
 }
 
 func main() {
-	h := harness.New(solve).WithNoSubmit()
+	h := New(solve).WithNoSubmit()
 	h.Run()
 }

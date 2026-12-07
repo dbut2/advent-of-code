@@ -1,15 +1,13 @@
 package main
 
 import (
-	"github.com/dbut2/advent-of-code/pkg/harness"
-	"github.com/dbut2/advent-of-code/pkg/space"
 	. "github.com/dbut2/advent-of-code/pkg/std"
 )
 
 func solve(input Grid) int {
 	count := 0
 
-	cells := input.FindAll(func(cell space.Cell, b byte) bool {
+	cells := input.FindAll(func(cell Cell, b byte) bool {
 		return b == '#'
 	})
 
@@ -41,7 +39,7 @@ func solve(input Grid) int {
 }
 
 func main() {
-	h := harness.New(solve)
+	h := New(solve)
 	h.Expect(3, 1)
 	h.Expect(4, 5)
 	h.Run()

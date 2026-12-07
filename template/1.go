@@ -3,7 +3,6 @@ package main
 import (
 	"fmt"
 
-	"github.com/dbut2/advent-of-code/pkg/harness"
 	. "github.com/dbut2/advent-of-code/pkg/std"
 )
 
@@ -15,7 +14,7 @@ import (
 }
 
 func main() {
-	h := harness.New(solve)
+	h := New(solve)
 	h.Expect(1, 0)
 	h.Run()
 }

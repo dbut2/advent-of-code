@@ -69,8 +69,8 @@ type metadata struct {
 var solutionPath = regexp.MustCompile(`(\d{4})/(\d{2})/(\d)\.go$`)
 
 func getMetadata() metadata {
-	// 0 is getMetadata, 1 is New, 2 is the solution that called New.
-	_, file, _, _ := runtime.Caller(2)
+	// 0 is getMetadata, 1 is harness.New, 2 is std.New, 3 is the solution that called New.
+	_, file, _, _ := runtime.Caller(3)
 
 	parts := solutionPath.FindStringSubmatch(file)
 	if parts == nil {
