@@ -12,12 +12,12 @@ func (q *Queue[T]) Push(items ...T) {
 
 func (q *Queue[T]) Pop() T {
 	item := q.Peek()
-	*q = (*q)[:len(*q)-1]
+	*q = (*q)[1:]
 	return item
 }
 
 func (q *Queue[T]) Peek() T {
-	return (*q)[len(*q)-1]
+	return (*q)[0]
 }
 
 func (q *Queue[T]) Seq(yield func(T) bool) {
