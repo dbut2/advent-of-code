@@ -33,6 +33,6 @@ func solve(input []string) string {
 }
 
 func main() {
-	h := harness.New(solve, harness.WithNoSubmit[[]string, string]())
+	h := harness.New(solve).WithNoSubmit()
 	h.Run()
 }
