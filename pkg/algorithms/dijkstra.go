@@ -22,7 +22,7 @@ func Dijkstra[T comparable](g Graph[T], a, b T) int {
 
 	visitable := sets.SetOf(a)
 	visited := make(sets.Set[T], len(nodeSet))
-	for len(visited) < len(nodeSet) {
+	for len(visitable) > 0 {
 		current := a
 		minDistance := math.MaxInt
 		for node := range visitable {

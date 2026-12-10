@@ -117,6 +117,9 @@ func Ints() PreProcessor[[][]int] { return SplitNewlines().Then(each(aocstrings.
 // Grid processes the input as a grid of bytes
 func Grid() PreProcessor[space.Grid[byte]] { return SplitNewlines().Then(space.NewGridFromInput) }
 
+// GridList processes the input as blank-line separated grids of bytes
+func GridList() PreProcessor[[]space.Grid[byte]] { return Groups().Then(each(space.NewGridFromInput)) }
+
 // DoubleSection splits the input into its two blank-line separated sections.
 func DoubleSection() PreProcessor[[2]string] {
 	return SplitSequence("\n\n").Then(func(s []string) [2]string { return [2]string(s) })
@@ -149,6 +152,8 @@ func defaultPreProcessor[T any]() (p PreProcessor[T]) {
 		*dst = Grid()
 	case *PreProcessor[[][]byte]:
 		*dst = Grid().Then(func(g space.Grid[byte]) [][]byte { return g })
+	case *PreProcessor[[]space.Grid[byte]]:
+		*dst = GridList()
 	default:
 		panic(fmt.Sprintf("harness: no default PreProcessor for %v, set one with WithPreProcessor", reflect.TypeFor[T]()))
 	}
