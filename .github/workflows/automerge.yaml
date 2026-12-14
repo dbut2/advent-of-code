@@ -5,8 +5,7 @@ name: Automerge
 
 on:
   pull_request:
-  pull_request_target:
-    types: [labeled]
+    types: [opened, synchronize, reopened, labeled]
   issue_comment:
     types: [created]
 
@@ -16,8 +15,8 @@ jobs:
     permissions:
       checks: read
     if: |
-      (github.event_name == 'pull_request' && (github.actor == 'dependabot[bot]' || github.actor == 'renovate[bot]' || github.actor == 'github-actions[bot]')) ||
-      (github.event_name == 'pull_request_target' && (github.actor == 'dbut2' || github.actor == 'dylan-botler[bot]') && github.event.label.name == 'automerge') ||
+      (github.event_name == 'pull_request' && github.event.action != 'labeled' && (github.actor == 'dependabot[bot]' || github.actor == 'renovate[bot]' || github.actor == 'github-actions[bot]')) ||
+      (github.event_name == 'pull_request' && github.event.action == 'labeled' && (github.actor == 'dbut2' || github.actor == 'dylan-botler[bot]') && github.event.label.name == 'automerge') ||
       (github.event_name == 'issue_comment' && github.event.issue.pull_request && github.actor == 'dbut2' && contains(github.event.comment.body, '/automerge'))
     steps:
       - name: Generate token
