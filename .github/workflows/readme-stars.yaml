@@ -7,11 +7,23 @@ on:
     - cron: 0 */4 * 12 *
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   update-readme:
     runs-on: ubuntu-latest
     steps:
+      - name: Generate token
+        id: token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.GH_CLIENT_ID }}
+          private-key: ${{ secrets.GH_PRIVATE_KEY }}
+
       - uses: actions/checkout@v7
+        with:
+          token: ${{ steps.token.outputs.token }}
 
       - uses: k2bd/advent-readme-stars@v1
         with:
@@ -19,6 +31,11 @@ jobs:
           leaderboardId: 1573050
           sessionCookie: ${{ secrets.AOC_SESSION }}
 
-      - uses: stefanzweifel/git-auto-commit-action@v7
+      - uses: dbut2/x/bot-pr@main
         with:
-          commit_message: Update README stars
+          token: ${{ steps.token.outputs.token }}
+          add-paths: README.md
+          branch: readme-stars
+          title: Update README stars
+          body: beep boop beep boop, I've updated the stars for you
+          automerge: true
