@@ -69,19 +69,24 @@ type metadata struct {
 var solutionPath = regexp.MustCompile(`(\d{4})/(\d{2})/(\d)\.go$`)
 
 func getMetadata() metadata {
-	// 0 is getMetadata, 1 is harness.New, 2 is std.New, 3 is the solution that called New.
-	_, file, _, _ := runtime.Caller(3)
+	// Solutions call New directly or through a wrapper like std.New, so the depth varies.
+	for skip := 1; ; skip++ {
+		_, file, _, ok := runtime.Caller(skip)
+		if !ok {
+			panic("harness: New was not called from a YYYY/DD/P.go solution file")
+		}
 
-	parts := solutionPath.FindStringSubmatch(file)
-	if parts == nil {
-		panic(fmt.Sprintf("harness: %s is not a YYYY/DD/P.go solution file", file))
-	}
+		parts := solutionPath.FindStringSubmatch(file)
+		if parts == nil {
+			continue
+		}
 
-	return metadata{
-		workdir: filepath.Dir(file),
-		year:    sti.Int(parts[1]),
-		day:     sti.Int(parts[2]),
-		part:    sti.Int(parts[3]),
+		return metadata{
+			workdir: filepath.Dir(file),
+			year:    sti.Int(parts[1]),
+			day:     sti.Int(parts[2]),
+			part:    sti.Int(parts[3]),
+		}
 	}
 }
 

@@ -4,7 +4,7 @@ on:
     branches:
       - main
   schedule:
-    - cron: 0 */4 * 12 *
+    - cron: 0 */4 1-12 12 *
   workflow_dispatch:
 
 permissions:

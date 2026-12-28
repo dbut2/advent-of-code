@@ -1,17 +1,18 @@
 # aoc
 ### Advent of Code
 
-Advent of Code solutions for some of 2020-2026, mostly in Go
+Advent of Code solutions for some of 2019-2026, mostly in Go
 
-All Go solutions should be runnable through `go run`ning the **file**.
-For each solution you can either provide your input inside each days solution in `input.txt`, or set your `AOC_SESSION` env var and the input will be fetched for you.
-
-e.g.
+Go solutions are run with `go run` on the **file**, e.g.
 ```shell
-$ go run ./2026/01/01.go
+$ go run ./2026/01/1.go
 ```
 
-Only solutions for the current year are guaranteed to be runnable, there is some efforts in resolving issues from previous years though the solutions exist just for reference at that point.
+You'll need your `AOC_SESSION` env var set to your Advent of Code session cookie. It's used to fetch your input if there isn't already an `input.txt` in that day's folder, and to submit your answer.
+
+Yes, running a solution submits the answer if you haven't already solved that part. To stop that, use `New(solve).WithNoSubmit()` in the file. With that and your own `input.txt` the session isn't needed.
+
+Only solutions for the current year are guaranteed to be runnable. Most of 2024 and 2025 still runs, except for a few that haven't kept up with changes to the packages, and 2025 day 10 part 2 needs [lp_solve](https://lpsolve.sourceforge.net/) installed. Almost nothing from 2023 and earlier builds any more, those solutions exist just for reference at this point.
 
 ### Utility Packages
 
@@ -24,7 +25,7 @@ Notable examples:
 - **Space**: Data structures for dealing with 2D and 3D spacial problems with integer based coordinate systems.
 - **Algorithms**: Implementations of well known cs algorithms such as Dijkstra's.
 
-The packages found in this repo are free to use or reference. It's recommend to pin to a commit if you are importing as there are frequent breaking changes, especially during the challenge.
+The packages found in this repo are free to use or reference. It's recommended to pin to a commit if you are importing as there are frequent breaking changes, especially during the challenge.
 
 <!--- advent_readme_stars table --->
 ## 2026 Results
