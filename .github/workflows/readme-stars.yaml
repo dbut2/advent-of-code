@@ -14,16 +14,9 @@ jobs:
   update-readme:
     runs-on: ubuntu-latest
     steps:
-      - name: Generate token
-        id: token
-        uses: actions/create-github-app-token@v3
-        with:
-          client-id: ${{ secrets.GH_CLIENT_ID }}
-          private-key: ${{ secrets.GH_PRIVATE_KEY }}
-
       - uses: actions/checkout@v7
         with:
-          token: ${{ steps.token.outputs.token }}
+          persist-credentials: false
 
       - uses: k2bd/advent-readme-stars@v1
         with:
@@ -33,7 +26,7 @@ jobs:
 
       - uses: dbut2/x/bot-pr@main
         with:
-          token: ${{ steps.token.outputs.token }}
+          token: ${{ secrets.BOT_TOKEN }}
           add-paths: README.md
           branch: readme-stars
           title: Update README stars
