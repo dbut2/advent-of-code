@@ -24,9 +24,18 @@ jobs:
           leaderboardId: 1573050
           sessionCookie: ${{ secrets.AOC_SESSION }}
 
+      - name: Generate token
+        id: token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.GH_CLIENT_ID }}
+          private-key: ${{ secrets.GH_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
       - uses: dbut2/x/bot-pr@main
         with:
-          token: ${{ secrets.BOT_TOKEN }}
+          token: ${{ steps.token.outputs.token }}
           add-paths: README.md
           branch: readme-stars
           title: Update README stars
