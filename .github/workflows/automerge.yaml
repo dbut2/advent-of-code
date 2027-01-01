@@ -17,9 +17,19 @@ jobs:
       pull-requests: read
     if: |
       (github.event_name == 'pull_request' && github.event.action != 'labeled' && (github.actor == 'dependabot[bot]' || github.actor == 'renovate[bot]' || github.actor == 'github-actions[bot]')) ||
-      (github.event_name == 'pull_request' && github.event.action == 'labeled' && (github.actor == 'dbut2' || github.actor == 'dylanbotler') && github.event.label.name == 'automerge') ||
+      (github.event_name == 'pull_request' && github.event.action == 'labeled' && (github.actor == 'dbut2' || github.actor == 'dylan-botler[bot]') && github.event.label.name == 'automerge') ||
       (github.event_name == 'issue_comment' && github.event.issue.pull_request && github.actor == 'dbut2' && contains(github.event.comment.body, '/automerge'))
     steps:
+      - name: Generate token
+        id: token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.GH_CLIENT_ID }}
+          private-key: ${{ secrets.GH_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-workflows: write
+
       - name: Enable auto-merge
         uses: nick-fields/retry@v4
         with:
@@ -29,4 +39,4 @@ jobs:
           command: gh pr merge --auto --squash "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url || github.event.issue.html_url }}
-          GH_TOKEN: ${{ secrets.BOT_TOKEN }}
+          GH_TOKEN: ${{ steps.token.outputs.token }}
